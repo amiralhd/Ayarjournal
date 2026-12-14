@@ -1,6 +1,6 @@
-const CACHE = 'ayar-journal-shell-v9';
+const CACHE = 'ayar-journal-shell-v10';
 const indexURL = new URL('index.html', self.location.href).href;
-const assets = ['index.html', 'manifest.webmanifest?v=9', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
+const assets = ['index.html', 'manifest.webmanifest?v=10', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(assets.map(asset => new Request(new URL(asset, self.location.href), {cache: 'reload'})))).then(() => self.skipWaiting()));
 });

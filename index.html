@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101113"><meta name="apple-mobile-web-app-title" content="عیار">
 <title>ژورنال معاملات صندوق‌های طلا</title>
-<link rel="manifest" href="manifest.webmanifest?v=9"><link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest?v=10"><link rel="apple-touch-icon" href="icon-180.png">
 <style>
 /*
 Copyright 2015 The Vazirmatn Project Authors (https://github.com/rastikerdar/vazirmatn)
@@ -123,14 +123,30 @@ section{background:linear-gradient(145deg,#1d1f23,var(--panel));border-radius:24
 .market-symbol{align-self:flex-start;display:inline-block;padding:3px 8px;margin-bottom:6px;border-radius:8px;background:#ffffff12;font:700 .8rem/1.4 ui-monospace,monospace}#budgetSlider{direction:ltr;accent-color:var(--gold);background:none;border:none;padding:0;margin:0}#budgetSlider:disabled{opacity:.4}.range-ends{display:flex;direction:ltr;justify-content:space-between;color:var(--muted);font-size:.75rem}.idea-card{padding:14px;margin-top:10px;border-inline-start:3px solid var(--gold)}.idea-card h3{margin:0;font-size:1rem}.idea-card .gain{color:#96ddbb}.idea-card p{font-size:.9rem}
 .dock-inner{grid-template-columns:repeat(6,minmax(0,1fr));gap:2px}.dock{padding-inline:6px}.dock button{font-size:clamp(.61rem,2.6vw,.78rem);white-space:nowrap}.dock svg{width:19px;height:19px}section{padding:13px;margin-block:11px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.metrics .nav{grid-column:auto}.metrics .tile-icon{display:none}.metric,.metric.nav{padding:10px 12px}.metrics .metric strong{font-size:1.05rem}.holding-grid .holding>span{font-weight:700;font-size:1rem;color:var(--gold)}.market-grid .gold-title>span,.bubble-grid .gold-title>span{color:var(--gold);font-weight:800}.holding small{white-space:pre-line}.fund-picker{margin-block:0 8px}.fund-picker label{margin:0}.fund-picker select{max-width:none}.grid label{margin:0}.grid{gap:9px}#entryContext,#saleStatus,#historyCount{font-size:.84rem;margin:.3rem 0 .65rem}#sourceRow label+label{margin-top:6px}#sourceRow select{max-width:100%}#rows{padding:0;list-style:none}#rows li{padding:9px 0;border-bottom:1px solid var(--line);font-size:.84rem;overflow-wrap:anywhere}#rows .row-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}#rows .row-actions button{font-size:.78rem;padding:5px 9px}#rows p:empty,#deleteStatus:empty,#clearStatus:empty,#msg:empty{display:none}.coin-row{display:grid;grid-template-columns:minmax(0,1.1fr) repeat(2,minmax(0,1fr));gap:5px;padding:7px 0;border-bottom:1px solid var(--line);font-size:.82rem}.coin-row>*{min-width:0;overflow-wrap:anywhere}.coin-row.header{color:var(--muted)}
 #rows .history-day{text-align:center;color:var(--muted);border:0;padding:12px 0 4px}#rows .history-row{background:#22262e;border:1px solid #353943;border-inline-end:5px solid var(--side,#aaaab0);border-radius:12px;padding:0;margin:6px 0;overflow:hidden}#rows .history-row.purchase{--side:#47d3a5}#rows .history-row.sale{--side:#ff867d}.history-main,.history-meta,.history-balance,.history-tools{display:flex;justify-content:space-between;align-items:center;gap:8px}.history-main{padding:10px 12px}.history-symbol{display:block;font-size:1.1rem}.history-figures{text-align:left}.history-figures span{display:block}.history-price{color:var(--side)}.history-meta{padding:7px 12px;border-top:1px solid #353943;color:var(--muted);flex-wrap:wrap}.history-note{padding:0 12px;white-space:pre-wrap}.history-balance{margin-top:8px;background:var(--input);padding:7px 10px;border-radius:10px;font-size:.82rem}.history-tools button{font-size:.78rem;min-height:36px}.holding-grid .holding>span{color:var(--fund-name,var(--gold))}
+
+/* Compact header, quick actions and floating dock */
+main{width:min(100%,700px);padding-bottom:calc(115px + env(safe-area-inset-bottom));}
+.hero{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:8px;text-align:center;padding:4px 0;margin:2px 0 21px}.hero h1{font-size:1.18rem}.hero .logo,.hero button{width:44px;height:44px;min-height:44px;border-radius:50%;display:grid;place-items:center;padding:0;background:var(--panel);color:var(--gold);box-shadow:none;border:1px solid var(--line)}
+.hero svg,.quick-links svg,.balance-icon svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.gold-strip{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:start;padding:10px 14px;border-radius:16px;background:#2a241b;border-color:#4a3a27;margin-bottom:13px;font-size:.81rem}.gold-strip strong{color:var(--gold);text-align:end;font-size:.92rem}
+.home-balance{padding:16px;margin:0 0 18px;border-radius:24px}.balance-row{display:grid;grid-template-columns:38px 1fr auto;align-items:center;gap:9px;padding:9px 0;font-size:.84rem}.balance-row strong{color:var(--gold);text-align:end;overflow-wrap:anywhere}.balance-row+.balance-row{border-top:1px solid var(--line)}.balance-icon{display:grid;place-items:center;width:34px;height:34px;color:var(--gold);border-radius:12px;background:#ffffff08}.balance-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}.balance-actions button{font-size:.82rem}
+.quick-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px 5px;padding:0 0 17px}.quick-links button{display:grid;justify-items:center;align-content:start;gap:5px;padding:0;background:none;border:0;font-size:clamp(.63rem,2.85vw,.83rem);text-align:center}.quick-links button span{display:grid;place-items:center;width:clamp(47px,15vw,65px);aspect-ratio:1;border-radius:21px;background:radial-gradient(ellipse at 28% 10%,#514033,#212125 78%);border:1px solid #ffffff12;color:var(--gold)}.quick-links button:nth-child(3n+2) span{color:#d5dccd;background:radial-gradient(ellipse at 28% 10%,#38443e,#212125 78%)}.quick-links button:nth-child(3n) span{color:#dfcadf;background:radial-gradient(ellipse at 28% 10%,#463747,#212125 78%)}.quick-links svg{width:28px;height:28px;filter:drop-shadow(0 3px 3px #0005)}
+.dock{inset-inline:0;bottom:0;padding:0 max(13px,env(safe-area-inset-right),env(safe-area-inset-left)) calc(10px + env(safe-area-inset-bottom));background:none;border:0;box-shadow:none;backdrop-filter:none;pointer-events:none}.dock-inner{pointer-events:auto;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;max-width:650px;padding:6px;border-radius:26px;background:#1a1b1fed;border:1px solid #ffffff1c;box-shadow:0 10px 32px #0009;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}.dock button{min-height:55px;border:0;border-radius:19px;font-size:clamp(.69rem,2.9vw,.82rem);gap:3px;align-content:center}.dock svg{width:23px;height:23px;stroke-width:1.9}.dock button[aria-current=page]{background:#f5cc7b15;color:var(--gold);font-weight:800}.dock button[aria-current=page] .fill-active{fill:currentColor}.market-panel{scroll-margin-top:12px}section[id]{scroll-margin-top:12px}
+.dock-inner{background:#17181cbb;backdrop-filter:blur(9px) saturate(115%);-webkit-backdrop-filter:blur(9px) saturate(115%)}.hero button:disabled{opacity:.8}.idea-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:7px}.idea-head button{font-size:.76rem;color:var(--gold)}
 </style>
 <main>
-<header class="hero"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18h18M5 14l5-5 4 3 5-6m-4 0h4v4"/></svg></span><h1 id="pageTitle">خانه</h1></header>
+<header class="hero"><button type="button" disabled aria-label="حساب کاربری؛ به‌زودی"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.4"/><path d="M5.5 21v-2.5a3.8 3.8 0 0 1 3.8-3.8h5.4a3.8 3.8 0 0 1 3.8 3.8V21"/></svg></button><h1 id="pageTitle"></h1><button type="button" data-go="notices" aria-label="اطلاع‌رسانی‌ها"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10a7 7 0 0 1 14 0c0 4 1 5.5 2 7H3c1-1.5 2-3 2-7Zm5 10a2 2 0 0 0 4 0"/></svg></button></header>
 <div id="homePage">
-<section class="market-panel"><div class="heading-line"><h2>قیمت بازار</h2><div class="market-tools"><span class="market-status" id="quoteStatus" role="status"></span><button type="button" id="refreshQuotes" class="refresh-icon" aria-label="به‌روزرسانی قیمت‌ها" title="به‌روزرسانی قیمت‌ها"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5m5 0a8 8 0 1 0-2 5.3"/></svg></button></div></div><div class="market-grid" id="marketCards"></div></section>
-<section><h2>حباب طلا</h2><div class="bubble-grid" id="bubbleCards"></div></section>
-<section><h2>تابلو سکه</h2><p class="muted">قیمت‌ها به تومان، از دید صرافی</p><div id="coinBoard"></div><p id="coinStatus" class="source" role="status"></p></section>
-<section><h2>جریان نقدینگی صندوق‌ها</h2><div class="bubble-grid" id="flowCards"></div><p id="flowStatus" class="source" role="status"></p></section>
+<button type="button" class="gold-strip" data-jump="marketPanel"><span>طلای ۱۸ عیار</span><strong id="homeGold">—</strong></button>
+<section class="home-balance" aria-label="خلاصهٔ حساب">
+<div class="balance-row"><span class="balance-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="4"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12a22 22 0 0 0 18 0m-9 1v3"/></svg></span><span>ارزش پرتفوی</span><strong id="homeTotal">—</strong></div>
+<div class="balance-row"><span class="balance-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 8V5H7a3 3 0 0 0 0 6h13v9H7a3 3 0 0 1-3-3V8m16 6h-5v3h5"/></svg></span><span>قدرت خرید</span><strong id="homeCash">—</strong></div>
+<div class="balance-actions"><button class="primary" type="button" data-go="orders">ثبت معامله</button><button type="button" data-go="history">گردش حساب</button></div>
+</section><div class="quick-links" aria-label="دسترسی سریع"><button type="button" data-jump="marketPanel"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 10 2-5h4l2 5zM3 18l2-6h5l2 6zm9 0 2-6h5l2 6z"/></svg></span>قیمت بازار</button><button type="button" data-jump="coinsPanel"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M18 8a6.5 6.5 0 1 1-10 10m2-11v6m-2-4 2-2"/></svg></span>تابلوی سکه</button><button type="button" data-jump="bubblePanel"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M6 16v-4m6 4V8m6 8V4"/></svg></span>حباب طلا</button><button type="button" data-go="ideas"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z"/></svg></span>سناریو</button><button type="button" data-jump="flowPanel"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M6 16v-4m6 4V8m6 8V4"/></svg></span>نقدینگی</button><button type="button" data-backup><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 8V5H7a3 3 0 0 0 0 6h13v9H7a3 3 0 0 1-3-3V8m16 6h-5v3h5"/></svg></span>پشتیبان</button><button type="button" data-go="portfolio"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="4"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12a22 22 0 0 0 18 0m-9 1v3"/></svg></span>دارایی‌ها</button><button type="button" data-go="learn"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 6 4 3 5v13c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1v13"/></svg></span>آموزش</button></div>
+<section class="market-panel" id="marketPanel"><div class="heading-line"><h2>قیمت بازار</h2><div class="market-tools"><span class="market-status" id="quoteStatus" role="status"></span><button type="button" id="refreshQuotes" class="refresh-icon" aria-label="به‌روزرسانی قیمت‌ها" title="به‌روزرسانی قیمت‌ها"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5m5 0a8 8 0 1 0-2 5.3"/></svg></button></div></div><div class="market-grid" id="marketCards"></div></section>
+<section id="bubblePanel"><h2>حباب طلا</h2><div class="bubble-grid" id="bubbleCards"></div></section>
+<section id="coinsPanel"><h2>تابلو سکه</h2><p class="muted">قیمت‌ها به تومان، از دید صرافی</p><div id="coinBoard"></div><p id="coinStatus" class="source" role="status"></p></section>
+<section id="flowPanel"><h2>جریان نقدینگی صندوق‌ها</h2><div class="bubble-grid" id="flowCards"></div><p id="flowStatus" class="source" role="status"></p></section>
 </div>
 <div id="portfolioPage" hidden>
 <div class="metric nav portfolio-hero"><span>ارزش کل پرتفوی</span><strong id="portfolioTotal">—</strong><small id="portfolioNote" class="price-badge" hidden></small></div>
@@ -171,7 +187,7 @@ section{background:linear-gradient(145deg,#1d1f23,var(--panel));border-radius:24
 <label>نماد<select id="historyFund"><option value="">همه</option><option value="ayar">عیار</option><option value="ganj">گنج</option><option value="tala">طلا</option><option value="kahraba">کهربا</option><option value="cash">فقط نقدی، بدون نماد</option></select></label>
 <label>نوع رویداد<select id="historyKind"><option value="">همه</option><option value="buy">خرید و بازخرید</option><option value="rebuy">فقط بازخرید</option><option value="sell">فروش</option><option value="deposit">واریز وجه</option><option value="withdraw">برداشت وجه</option></select></label>
 </div><div class="history-tools"><p id="historyCount" class="muted" role="status"></p><button id="resetHistory" type="button" hidden>حذف فیلتر</button></div><div class="history-balance"><span>قدرت خرید ثبت‌شده</span><strong id="historyBalance">—</strong></div><ol id="rows"></ol><button id="moreHistory" type="button" hidden>نمایش موارد بیشتر</button><p id="deleteStatus" role="status"></p></section>
-<details><summary>پشتیبان‌گیری و مدیریت داده‌ها</summary><div class="bar"><button id="backup">دانلود پشتیبان</button><button id="restore">بازیابی از پشتیبان</button><input id="file" type="file" accept=".json,application/json" hidden></div><details id="fallback"><summary>کپی یا بازیابی پشتیبان متنی</summary><div class="bar"><button id="copyBackup">کپی پشتیبان</button><button id="pasteBackup">بازیابی پشتیبان از متن</button></div><label>متن پشتیبان<textarea id="transfer" spellcheck="false"></textarea></label></details><p id="transferStatus" role="status"></p><p class="muted">قبل از پاک کردن، پشتیبان بگیر.</p><button id="clearAll" class="danger" type="button">پاک کردن همهٔ داده‌ها</button><p id="clearStatus" role="status"></p></details>
+<details id="backupPanel"><summary>پشتیبان‌گیری و مدیریت داده‌ها</summary><div class="bar"><button id="backup">دانلود پشتیبان</button><button id="restore">بازیابی از پشتیبان</button><input id="file" type="file" accept=".json,application/json" hidden></div><details id="fallback"><summary>کپی یا بازیابی پشتیبان متنی</summary><div class="bar"><button id="copyBackup">کپی پشتیبان</button><button id="pasteBackup">بازیابی پشتیبان از متن</button></div><label>متن پشتیبان<textarea id="transfer" spellcheck="false"></textarea></label></details><p id="transferStatus" role="status"></p><p class="muted">قبل از پاک کردن، پشتیبان بگیر.</p><button id="clearAll" class="danger" type="button">پاک کردن همهٔ داده‌ها</button><p id="clearStatus" role="status"></p></details>
 </div>
 <div id="ideasPage" hidden>
 <section><h2>تنظیمات سناریو</h2><div class="grid"><label>قیمت هدف خرید دوباره (ریال / واحد)<input id="ideaTarget" inputmode="numeric" autocomplete="off" placeholder="مثلاً ۲۵۰٬۰۰۰"></label><label>کارمزد تخمینی فروش (٪)<input id="ideaSellFee" inputmode="decimal" value="۰"></label><label>کارمزد تخمینی خرید (٪)<input id="ideaBuyFee" inputmode="decimal" value="۰"></label></div><p id="ideaStatus" class="muted" role="status"></p><p class="muted">سربه‌سر: فاصلهٔ حداکثر ۱٪ با احتساب کارمزد. نرخ صفر یعنی بدون کارمزد تخمینی. هیچ سفارشی ثبت نمی‌شود.</p></section>
@@ -179,15 +195,9 @@ section{background:linear-gradient(145deg,#1d1f23,var(--panel));border-radius:24
 <section><h2>خرید دوباره با پول فروش</h2><div id="saleIdeas"></div></section>
 </div>
 <div id="learnPage" hidden><section class="splash"><h2>آموزش</h2><p class="muted">این بخش در نسخه‌های بعدی تکمیل می‌شود.</p></section></div>
+<div id="noticesPage" hidden><section class="splash" aria-label="اطلاع‌رسانی‌ها"><p class="muted">فعلاً اطلاع‌رسانی جدیدی نیست.</p></section></div>
 </main>
-<nav class="dock" aria-label="ناوبری اصلی"><div class="dock-inner">
-<button type="button" data-page="learn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 6 4 3 5v13c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1v13"/></svg>آموزش</button>
-<button type="button" data-page="ideas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z"/></svg>پیشنهاد</button>
-<button type="button" data-page="home" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM9 21v-7h6v7"/></svg>خانه</button>
-<button type="button" data-page="portfolio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3a9 9 0 1 0 10 10H11zM14 3v7h7a8 8 0 0 0-7-7z"/></svg>پرتفوی</button>
-<button type="button" data-page="orders"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="16" rx="3"/><path d="M9 9h6m-6 4h6m-6 4h4"/></svg>ژورنال</button>
-<button type="button" data-page="history"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 1 3 6.7M3 6v6h6m3-5v5l3 2"/></svg>گردش حساب</button>
-</div></nav>
+<nav class="dock" aria-label="ناوبری اصلی"><div class="dock-inner"><button type="button" data-page="home" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill-active" d="M3 10.5 10.6 4a2.2 2.2 0 0 1 2.8 0l7.6 6.5v8.2a2 2 0 0 1-2 2h-4v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5H5a2 2 0 0 1-2-2z"/></svg>خانه</button><button type="button" data-page="portfolio"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="4"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12a22 22 0 0 0 18 0m-9 1v3"/></svg>پرتفوی</button><button type="button" data-page="orders"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h17m-4-4 4 4-4 4M21 17H4m4-4-4 4 4 4"/></svg>ژورنال</button><button type="button" data-page="history"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="4"/><path d="M8 3v4m8-4v4M4 10h16m-12 4h2m4 0h2m-8 3h2"/></svg>گردش حساب</button></div></nav>
 <script>
 'use strict';
 const $=id=>document.getElementById(id), version=6, key='ayar-portfolio-v6', storageKeys=[key,'ayar-portfolio-v5','ayar-portfolio-v4','ayar-portfolio-v3','ayar-portfolio-v2','ayar-journal-v1'], priceKey='ayar-portfolio-prices-v1', max=BigInt(Number.MAX_SAFE_INTEGER);
@@ -319,7 +329,7 @@ function preview(){const k=$('kind').value;let text='';if(monetary.includes(k)&&
 function clearSource(){$('saleSource').replaceChildren();$('saleSearch').value='';saleLimit=5;}
 function resetEntry(){$('entry').reset();$('fund').value=active;clearSource();}
 function reset(){editing=null;resetEntry();$('kind').value=records.length?'buy':'deposit';$('save').textContent='ثبت رویداد';$('cancel').hidden=true;fields();}
-function startRebuy(sale){showPage('orders');reset();selectFund(sale.f);$('kind').value='rebuy';preselectSale(sale.id);fields();message();$('entry').scrollIntoView?.({block:'center'});$('price').focus({preventScroll:true});}
+function startRebuy(sale,focusPrice=true){showPage('orders');reset();selectFund(sale.f);$('kind').value='rebuy';preselectSale(sale.id);fields();message();if(focusPrice){$('entry').scrollIntoView?.({block:'center'});$('price').focus({preventScroll:true});}}
 function editRow(i){
  showPage('orders');const t=records[i],k=formKind(t);if(monetary.includes(k))selectFund(fundOf(t));editing=i;resetEntry();$('kind').value=k;$('date').value=t.date;$('note').value=t.note;if(k==='rebuy')preselectSale(t.source);
  for(const id of ['amount','price','fee'])if(t[id])$(id).value=t[id];if(t.qty)$('qty').value=t.qty;
@@ -435,6 +445,7 @@ const signedFmt=new Intl.NumberFormat('fa-IR',{signDisplay:'exceptZero',maximumF
 const percentFmt=new Intl.NumberFormat('fa-IR',{style:'percent',maximumFractionDigits:2,signDisplay:'exceptZero'});
 const quoteBadge=id=>quotes[id]?(refreshed.has(id)?'':'ذخیره‌شده'):marks[id]?'دستی':'';
 function renderMarket(){
+ $('homeGold').textContent=quotes.geram18 ? decimalFmt.format(Number(quotes.geram18.p)/10)+' تومان'+(refreshed.has('geram18')?'':' · آخرین نرخ') : '—';
  const cards=$('marketCards'),bubbles=$('bubbleCards');cards.replaceChildren();bubbles.replaceChildren();
  for(const [id,{name,unit,symbol}] of Object.entries(market)){
   const q=quotes[id],detail=q?unit+'\n'+dateTime.format(new Date(q.at)):unit;tile(cards,name,q?decimalFmt.format(Number(q.p)/(id==='ons'?1:10)):'—',detail,quoteBadge(id),id.startsWith('geram')?'gold-title':'',symbol,assetColors[id]);
@@ -453,9 +464,16 @@ function renderMarket(){
 const rateBase=10000n;
 const ceilDiv=(n,d)=>(n+d-1n)/d;
 function ideaRate(id){const v=clean($(id).value),m=/^(\d{1,2})(?:\.(\d{1,2}))?$/.exec(v);if(!m)fail('درصدها را از صفر تا کمتر از ۱۰۰، با حداکثر دو رقم اعشار وارد کن.');return BigInt(m[1])*100n+BigInt((m[2]||'').padEnd(2,'0'));}
-function ideaCard(box,id,f,kind,lines,gain){
- const article=document.createElement('article'),title=document.createElement('h3');article.className='metric idea-card';title.textContent=kind+' #'+fmt.format(BigInt(id))+' · '+funds[f].name;article.append(title);
+function ideaCard(box,id,f,kind,lines,gain,label,action){
+ const article=document.createElement('article'),head=node('div','','idea-head'),title=document.createElement('h3'),button=node('button',label);article.className='metric idea-card';title.textContent=kind+' #'+fmt.format(BigInt(id))+' · '+funds[f].name;button.type='button';button.onclick=action;head.append(title,button);article.append(head);
  for(const text of [...lines,gain,quoteNote(f)]){const p=document.createElement('p');p.textContent=text;p.className=text===gain?'gain':'muted';article.append(p);}box.append(article);
+}
+function openIdeaEntry({f,price,qty,saleId}){
+ if(saleId!=null)startRebuy({f,id:saleId},false);
+ else{showPage('orders');reset();selectFund(f);$('kind').value='sell';}
+ $('price').value=String(price);grouped($('price'));$('qty').value=unitsText(qty);fields();
+ message('قیمت و تعداد پیشنهادی‌اند؛ پیش از ثبت، با معاملهٔ واقعی و کارمزد بروکر تطبیق بده.');
+ $('entry').scrollIntoView?.({block:'start'});
 }
 function renderIdeas(){
  const buys=$('buyIdeas'),sales=$('saleIdeas');buys.replaceChildren();sales.replaceChildren();$('ideaStatus').textContent='';
@@ -474,13 +492,13 @@ function renderIdeas(){
    if(target===null)continue;
    if(target>=current){invalidForSome=true;continue;}
    const proceeds=current*left*(rateBase-sellFee)/(scale*rateBase),again=canBuy(proceeds,target);
-   ideaCard(buys,id,f,'خرید',[units(q)+' با قیمت '+rial(p)+' · مانده: '+units(left),'قیمت فعلی: '+rial(current)+' · سربه‌سر: '+rial(even),'اگر مانده را با قیمت فعلی بفروشی و قیمت به '+rial(target)+' برسد:'],again>left?units(again)+' قابل خرید · '+units(again-left)+' بیشتر':'با این قیمت و کارمزد، واحد اضافه نمی‌شود.');
+   ideaCard(buys,id,f,'خرید',[units(q)+' با قیمت '+rial(p)+' · مانده: '+units(left),'قیمت فعلی: '+rial(current)+' · سربه‌سر: '+rial(even),'اگر مانده را با قیمت فعلی بفروشی و قیمت به '+rial(target)+' برسد:'],again>left?units(again)+' قابل خرید · '+units(again-left)+' بیشتر':'با این قیمت و کارمزد، واحد اضافه نمی‌شود.','فروش در ژورنال',()=>openIdeaEntry({f,price:current,qty:left}));
   }
  }
  for(const {id,f,q,p,left,net} of journal.sales){
   if(!left)continue;const current=priceFor(f);if(!current){missing=true;continue;}if(current>=p)continue;
   const again=canBuy(left,current);if(again<=q)continue;
-  ideaCard(sales,id,f,'فروش',[units(q)+' با قیمت '+rial(p),'خالص فروش: '+rial(net)+(left===net?'':' · ماندهٔ قابل‌استفاده: '+rial(left)),'خرید دوباره با قیمت فعلی: '+rial(current)],units(again)+' قابل خرید · '+units(again-q)+' بیشتر');
+  ideaCard(sales,id,f,'فروش',[units(q)+' با قیمت '+rial(p),'خالص فروش: '+rial(net)+(left===net?'':' · ماندهٔ قابل‌استفاده: '+rial(left)),'خرید دوباره با قیمت فعلی: '+rial(current)],units(again)+' قابل خرید · '+units(again-q)+' بیشتر','بازخرید در ژورنال',()=>openIdeaEntry({f,price:current,qty:again,saleId:id}));
  }
  $('ideaStatus').textContent=[badTarget?'قیمت هدف را به ریال، بدون اعشار و بیشتر از صفر وارد کن.':'',invalidForSome?'قیمت هدف باید از قیمت فعلی صندوق کمتر باشد.':'',missing?'برای بعضی معاملات نرخ صندوق در دسترس نیست.':''].filter(Boolean).join(' ');
  if(!buys.childElementCount)buys.textContent=target===null?'برای محاسبهٔ این سناریو قیمت هدف را وارد کن.':invalidForSome?'خرید نزدیک سربه‌سر با قیمت هدف پایین‌تر پیدا نشد.':'خریدِ باقی‌مانده‌ای نزدیک سربه‌سر پیدا نشد.';
@@ -500,19 +518,23 @@ function renderValues(){
   tile(holdings,name,value===null?'—':rial(value),unitsText(q)+' واحد · '+unitsText(swing)+' نوسانی\nآخرین قیمت: '+(price===null?'—':rial(price))+' / واحد',quoteBadge(id));
   holdings.lastElementChild.style.setProperty('--fund-name',assetColors[id]);
  }
- $('portfolioTotal').textContent=missing.length?'—':rial(total);
+ $('homeTotal').textContent=$('portfolioTotal').textContent=missing.length?'—':rial(total);
  const note=$('portfolioNote');note.textContent=missing.length?'قیمت ناقص':notFresh.length?'نرخ ذخیره‌شده یا دستی':'';note.hidden=!note.textContent;
  $('navLabel').textContent='ارزش واحدهای '+funds[active].name;
- $('cashTop').textContent=rial(liquid);$('historyBalance').textContent=rial(liquid);$('unitsTop').textContent=unitsText(h.total);$('swingTop').textContent=unitsText(h.swing);$('navTop').textContent=h.total===0n?rial(0n):p===null?'—':rial(h.total<0n?-tradeGross(-h.total,p):tradeGross(h.total,p));
+ $('homeCash').textContent=$('cashTop').textContent=rial(liquid);$('historyBalance').textContent=rial(liquid);$('unitsTop').textContent=unitsText(h.total);$('swingTop').textContent=unitsText(h.swing);$('navTop').textContent=h.total===0n?rial(0n):p===null?'—':rial(h.total<0n?-tradeGross(-h.total,p):tradeGross(h.total,p));
  renderIdeas();
 }
 function syncMark(){$('mark').value=marks[$('markFund').value]||'';grouped($('mark'));$('markStatus').textContent='';}
 function selectFund(f){active=f;$('fund').value=f;renderValues();}
 $('fund').onchange=()=>{const f=$('fund').value;clearSource();if(editing===null)message();selectFund(f);fields();};
-const pageNames={home:'خانه',portfolio:'پرتفوی',orders:'ژورنال',history:'گردش حساب',ideas:'پیشنهاد',learn:'آموزش'};
+const pageNames={home:'',portfolio:'پرتفوی',orders:'ژورنال',history:'گردش حساب',ideas:'سناریو',learn:'آموزش',notices:'اطلاع‌رسانی‌ها'};
 const navButtons=[...document.querySelectorAll('.dock button')];
 function showPage(page){for(const key of Object.keys(pageNames))$(key+'Page').hidden=key!==page;for(const b of navButtons){if(b.dataset.page===page)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');}$('pageTitle').textContent=pageNames[page];window.scrollTo(0,0);}
 for(const b of navButtons)b.onclick=()=>showPage(b.dataset.page);
+for(const b of document.querySelectorAll('[data-go]'))b.onclick=()=>{showPage(b.dataset.go);if(b.classList.contains('primary')){reset();$('kind').value='buy';fields();message();}};
+for(const b of document.querySelectorAll('[data-jump]'))b.onclick=()=>$(b.dataset.jump).scrollIntoView({block:'start'});
+
+for(const b of document.querySelectorAll('[data-backup]'))b.onclick=()=>{showPage('history');$('backupPanel').open=true;$('backupPanel').scrollIntoView({block:'start'});};
 
 async function getJSON(url){const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);try{const r=await fetch(url,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:controller.signal});if(!r.ok)throw Error('HTTP '+r.status);return await r.json();}finally{clearTimeout(timer);}}
 const tehranDay=new Intl.DateTimeFormat('en-GB-u-ca-persian-nu-latn',{timeZone:'Asia/Tehran',year:'numeric',month:'2-digit',day:'2-digit'});
@@ -572,7 +594,8 @@ async function refreshPrices(){
   const failed=results.flat();for(const id of failed)refreshed.delete(id);
   try{localStorage.setItem(priceKey,JSON.stringify(quotes));}catch{}
   renderMarket();renderValues();
-  $('quoteStatus').textContent=failed.some(id=>Object.hasOwn(market,id))?'به‌روزرسانی نشد':'';
+  const unavailable=Object.keys(market).filter(id=>failed.includes(id));
+  $('quoteStatus').textContent=unavailable.length?'تازه نشد: '+unavailable.map(id=>market[id].name).join('، '):'';
  }finally{refreshing=false;$('refreshQuotes').disabled=false;}
 }
 $('refreshQuotes').onclick=refreshPrices;
