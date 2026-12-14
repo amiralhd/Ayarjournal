@@ -1,4 +1,4 @@
-const CACHE = 'ayar-journal-shell-v10';
+const CACHE = 'ayar-journal-shell-v10-market-fallback';
 const indexURL = new URL('index.html', self.location.href).href;
 const assets = ['index.html', 'manifest.webmanifest?v=10', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', event => {
@@ -9,7 +9,7 @@ self.addEventListener('activate', event => {
 });
 self.addEventListener('fetch', event => {
   const url = new URL(event.request.url);
-  if (event.request.method !== 'GET' || url.origin !== self.location.origin || url.pathname === new URL('gold-quotes.json', indexURL).pathname) return;
+  if (event.request.method !== 'GET' || url.origin !== self.location.origin || ['gold-quotes.json','market-quotes.json'].some(name => url.pathname === new URL(name, indexURL).pathname)) return;
   if (event.request.mode === 'navigate') {
     event.respondWith(fetch(event.request, {cache: 'no-store'}).then(async response => {
       if (response.status >= 500) throw new Error('Server temporarily unavailable');
