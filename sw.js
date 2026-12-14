@@ -1,6 +1,6 @@
-const CACHE = 'ayar-journal-shell-v8';
+const CACHE = 'ayar-journal-shell-v9';
 const indexURL = new URL('index.html', self.location.href).href;
-const assets = ['index.html', 'manifest.webmanifest?v=8', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
+const assets = ['index.html', 'manifest.webmanifest?v=9', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(assets.map(asset => new Request(new URL(asset, self.location.href), {cache: 'reload'})))).then(() => self.skipWaiting()));
 });
@@ -9,7 +9,7 @@ self.addEventListener('activate', event => {
 });
 self.addEventListener('fetch', event => {
   const url = new URL(event.request.url);
-  if (event.request.method !== 'GET' || url.origin !== self.location.origin) return;
+  if (event.request.method !== 'GET' || url.origin !== self.location.origin || url.pathname === new URL('gold-quotes.json', indexURL).pathname) return;
   if (event.request.mode === 'navigate') {
     event.respondWith(fetch(event.request, {cache: 'no-store'}).then(async response => {
       if (response.status >= 500) throw new Error('Server temporarily unavailable');

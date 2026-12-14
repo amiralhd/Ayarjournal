@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101113"><meta name="apple-mobile-web-app-title" content="عیار">
-<title>ژورنال معاملات صندوق‌های طلا — نسخه ۸</title>
-<link rel="manifest" href="manifest.webmanifest?v=8"><link rel="apple-touch-icon" href="icon-180.png">
+<title>ژورنال معاملات صندوق‌های طلا</title>
+<link rel="manifest" href="manifest.webmanifest?v=9"><link rel="apple-touch-icon" href="icon-180.png">
 <style>
 /*
 Copyright 2015 The Vazirmatn Project Authors (https://github.com/rastikerdar/vazirmatn)
@@ -121,15 +121,15 @@ section{background:linear-gradient(145deg,#1d1f23,var(--panel));border-radius:24
 .market-status{color:var(--muted);font-size:.75rem}.market-status:empty{display:none}.market-grid,.bubble-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.market-grid .metric,.holding-grid .metric{--accent:var(--gold)}.bubble-grid .metric{--accent:var(--text)}.bubble-grid .positive{--accent:#96ddbb}.bubble-grid .negative{--accent:#ffaaa0}.holding span{margin:0 0 6px}.holding small{min-height:1.35em}.holding small:empty{display:none}.price-badge{display:inline-block;margin-top:7px;padding:1px 7px;border-radius:7px;background:#383025;color:#f5cc7b;font-size:.68rem;font-style:normal}
 @media(max-width:370px){.market-grid,.bubble-grid,.holding-grid{gap:6px}.holding{padding:10px}.holding strong{font-size:.96rem}.dock button{font-size:.7rem}}
 .market-symbol{align-self:flex-start;display:inline-block;padding:3px 8px;margin-bottom:6px;border-radius:8px;background:#ffffff12;font:700 .8rem/1.4 ui-monospace,monospace}#budgetSlider{direction:ltr;accent-color:var(--gold);background:none;border:none;padding:0;margin:0}#budgetSlider:disabled{opacity:.4}.range-ends{display:flex;direction:ltr;justify-content:space-between;color:var(--muted);font-size:.75rem}.idea-card{padding:14px;margin-top:10px;border-inline-start:3px solid var(--gold)}.idea-card h3{margin:0;font-size:1rem}.idea-card .gain{color:#96ddbb}.idea-card p{font-size:.9rem}
-.dock-inner{grid-template-columns:repeat(6,minmax(0,1fr));gap:2px}.dock{padding-inline:6px}.dock button{font-size:clamp(.61rem,2.6vw,.78rem);white-space:nowrap}.dock svg{width:19px;height:19px}section{padding:13px;margin-block:11px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.metrics .nav{grid-column:auto}.metrics .tile-icon{display:none}.metric,.metric.nav{padding:10px 12px}.metrics .metric strong{font-size:1.05rem}.holding-grid .holding>span{font-weight:700;font-size:1rem;color:var(--gold)}.market-grid .gold-title>span,.bubble-grid .gold-title>span{color:var(--gold);font-weight:800}.holding small{white-space:pre-line}.fund-picker{margin-block:0 8px}.fund-picker label{margin:0}.fund-picker select{max-width:none}.grid label{margin:0}.grid{gap:9px}#entryContext,#saleStatus,#historyCount{font-size:.84rem;margin:.3rem 0 .65rem}#sourceRow label+label{margin-top:6px}#sourceRow select{max-width:100%}#rows{padding:0;list-style:none}#rows li{padding:9px 0;border-bottom:1px solid var(--line);font-size:.84rem;overflow-wrap:anywhere}#rows .row-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}#rows .row-actions button{font-size:.78rem;padding:5px 9px}#rows p:empty,#deleteStatus:empty,#clearStatus:empty,#msg:empty{display:none}.coin-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:7px 0;border-bottom:1px solid var(--line);font-size:.82rem}.coin-row>*{min-width:0;overflow-wrap:anywhere}.coin-row.header{color:var(--muted)}
+.dock-inner{grid-template-columns:repeat(6,minmax(0,1fr));gap:2px}.dock{padding-inline:6px}.dock button{font-size:clamp(.61rem,2.6vw,.78rem);white-space:nowrap}.dock svg{width:19px;height:19px}section{padding:13px;margin-block:11px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.metrics .nav{grid-column:auto}.metrics .tile-icon{display:none}.metric,.metric.nav{padding:10px 12px}.metrics .metric strong{font-size:1.05rem}.holding-grid .holding>span{font-weight:700;font-size:1rem;color:var(--gold)}.market-grid .gold-title>span,.bubble-grid .gold-title>span{color:var(--gold);font-weight:800}.holding small{white-space:pre-line}.fund-picker{margin-block:0 8px}.fund-picker label{margin:0}.fund-picker select{max-width:none}.grid label{margin:0}.grid{gap:9px}#entryContext,#saleStatus,#historyCount{font-size:.84rem;margin:.3rem 0 .65rem}#sourceRow label+label{margin-top:6px}#sourceRow select{max-width:100%}#rows{padding:0;list-style:none}#rows li{padding:9px 0;border-bottom:1px solid var(--line);font-size:.84rem;overflow-wrap:anywhere}#rows .row-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}#rows .row-actions button{font-size:.78rem;padding:5px 9px}#rows p:empty,#deleteStatus:empty,#clearStatus:empty,#msg:empty{display:none}.coin-row{display:grid;grid-template-columns:minmax(0,1.1fr) repeat(2,minmax(0,1fr));gap:5px;padding:7px 0;border-bottom:1px solid var(--line);font-size:.82rem}.coin-row>*{min-width:0;overflow-wrap:anywhere}.coin-row.header{color:var(--muted)}
 #rows .history-day{text-align:center;color:var(--muted);border:0;padding:12px 0 4px}#rows .history-row{background:#22262e;border:1px solid #353943;border-inline-end:5px solid var(--side,#aaaab0);border-radius:12px;padding:0;margin:6px 0;overflow:hidden}#rows .history-row.purchase{--side:#47d3a5}#rows .history-row.sale{--side:#ff867d}.history-main,.history-meta,.history-balance,.history-tools{display:flex;justify-content:space-between;align-items:center;gap:8px}.history-main{padding:10px 12px}.history-symbol{display:block;font-size:1.1rem}.history-figures{text-align:left}.history-figures span{display:block}.history-price{color:var(--side)}.history-meta{padding:7px 12px;border-top:1px solid #353943;color:var(--muted);flex-wrap:wrap}.history-note{padding:0 12px;white-space:pre-wrap}.history-balance{margin-top:8px;background:var(--input);padding:7px 10px;border-radius:10px;font-size:.82rem}.history-tools button{font-size:.78rem;min-height:36px}.holding-grid .holding>span{color:var(--fund-name,var(--gold))}
 </style>
 <main>
-<header class="hero"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18h18M5 14l5-5 4 3 5-6m-4 0h4v4"/></svg></span><div><p class="kicker">ژورنال طلا · نسخهٔ ۸</p><h1 id="pageTitle">خانه</h1></div></header>
+<header class="hero"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18h18M5 14l5-5 4 3 5-6m-4 0h4v4"/></svg></span><h1 id="pageTitle">خانه</h1></header>
 <div id="homePage">
 <section class="market-panel"><div class="heading-line"><h2>قیمت بازار</h2><div class="market-tools"><span class="market-status" id="quoteStatus" role="status"></span><button type="button" id="refreshQuotes" class="refresh-icon" aria-label="به‌روزرسانی قیمت‌ها" title="به‌روزرسانی قیمت‌ها"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5m5 0a8 8 0 1 0-2 5.3"/></svg></button></div></div><div class="market-grid" id="marketCards"></div></section>
 <section><h2>حباب طلا</h2><div class="bubble-grid" id="bubbleCards"></div></section>
-<section><h2>تابلو سکه</h2><div id="coinBoard"></div><p id="coinStatus" class="source" role="status"></p></section>
+<section><h2>تابلو سکه</h2><p class="muted">قیمت‌ها به تومان، از دید صرافی</p><div id="coinBoard"></div><p id="coinStatus" class="source" role="status"></p></section>
 <section><h2>جریان نقدینگی صندوق‌ها</h2><div class="bubble-grid" id="flowCards"></div><p id="flowStatus" class="source" role="status"></p></section>
 </div>
 <div id="portfolioPage" hidden>
@@ -174,7 +174,7 @@ section{background:linear-gradient(145deg,#1d1f23,var(--panel));border-radius:24
 <details><summary>پشتیبان‌گیری و مدیریت داده‌ها</summary><div class="bar"><button id="backup">دانلود پشتیبان</button><button id="restore">بازیابی از پشتیبان</button><input id="file" type="file" accept=".json,application/json" hidden></div><details id="fallback"><summary>کپی یا بازیابی پشتیبان متنی</summary><div class="bar"><button id="copyBackup">کپی پشتیبان</button><button id="pasteBackup">بازیابی پشتیبان از متن</button></div><label>متن پشتیبان<textarea id="transfer" spellcheck="false"></textarea></label></details><p id="transferStatus" role="status"></p><p class="muted">قبل از پاک کردن، پشتیبان بگیر.</p><button id="clearAll" class="danger" type="button">پاک کردن همهٔ داده‌ها</button><p id="clearStatus" role="status"></p></details>
 </div>
 <div id="ideasPage" hidden>
-<section><h2>تنظیمات سناریو</h2><div class="grid"><label>افت فرضی برای خرید دوباره (٪)<input id="ideaDrop" inputmode="decimal" value="۲"></label><label>کارمزد تخمینی فروش (٪)<input id="ideaSellFee" inputmode="decimal" value="۰"></label><label>کارمزد تخمینی خرید (٪)<input id="ideaBuyFee" inputmode="decimal" value="۰"></label></div><p id="ideaStatus" class="muted" role="status"></p><p class="muted">سربه‌سر: فاصلهٔ حداکثر ۱٪ با احتساب کارمزد. نرخ صفر یعنی بدون کارمزد تخمینی. هیچ سفارشی ثبت نمی‌شود.</p></section>
+<section><h2>تنظیمات سناریو</h2><div class="grid"><label>قیمت هدف خرید دوباره (ریال / واحد)<input id="ideaTarget" inputmode="numeric" autocomplete="off" placeholder="مثلاً ۲۵۰٬۰۰۰"></label><label>کارمزد تخمینی فروش (٪)<input id="ideaSellFee" inputmode="decimal" value="۰"></label><label>کارمزد تخمینی خرید (٪)<input id="ideaBuyFee" inputmode="decimal" value="۰"></label></div><p id="ideaStatus" class="muted" role="status"></p><p class="muted">سربه‌سر: فاصلهٔ حداکثر ۱٪ با احتساب کارمزد. نرخ صفر یعنی بدون کارمزد تخمینی. هیچ سفارشی ثبت نمی‌شود.</p></section>
 <section><h2>خریدهای نزدیک سربه‌سر</h2><div id="buyIdeas"></div></section>
 <section><h2>خرید دوباره با پول فروش</h2><div id="saleIdeas"></div></section>
 </div>
@@ -417,9 +417,10 @@ $('file').onchange=async()=>{const file=$('file').files[0];$('file').value='';if
 const rial=n=>fmt.format(n)+' ریال';
 const dateTime=new Intl.DateTimeFormat('fa-IR-u-ca-persian',{timeZone:'Asia/Tehran',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
 const quoteIds=[...Object.keys(funds),...Object.keys(market)];
+const talaGoldIds=['geram18','geram24'];
 const quotes={}, refreshed=new Set();
 function validQuote(id,q){return q&&typeof q.p==='string'&&(id==='ons'?/^\d{1,10}(?:\.\d{1,4})?$/:/^\d{1,16}$/).test(q.p)&&Number(q.p)>0&&Number(q.p)<=Number(max)&&typeof q.at==='string'&&/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\+03:30$/.test(q.at)&&Number.isFinite(Date.parse(q.at));}
-try{const cached=JSON.parse(localStorage.getItem(priceKey));for(const id of quoteIds)if(validQuote(id,cached?.[id]))quotes[id]=cached[id];}catch{}
+try{const cached=JSON.parse(localStorage.getItem(priceKey));for(const id of quoteIds)if(validQuote(id,cached?.[id])&&(!talaGoldIds.includes(id)||cached[id].provider==='tala'))quotes[id]=cached[id];}catch{}
 function priceFor(id){const q=quotes[id];return q?BigInt(q.p):marks[id]?num(marks[id]):null;}
 function quoteNote(id){const q=quotes[id];if(!q)return marks[id]?'قیمت دستی':'قیمت در دسترس نیست';return (refreshed.has(id)?'زمان منبع: ':'آخرین نرخ ذخیره‌شده: ')+dateTime.format(new Date(q.at));}
 const assetColors={geram18:'#e8ad82',geram24:'#ffe18d',price_dollar_rl:'#96ddbb',ons:'#a7ccff',ayar:'#ffd486',ganj:'#bfa9ff',tala:'#99cfed',kahraba:'#ffac76'};
@@ -436,7 +437,7 @@ const quoteBadge=id=>quotes[id]?(refreshed.has(id)?'':'ذخیره‌شده'):mar
 function renderMarket(){
  const cards=$('marketCards'),bubbles=$('bubbleCards');cards.replaceChildren();bubbles.replaceChildren();
  for(const [id,{name,unit,symbol}] of Object.entries(market)){
-  const q=quotes[id],detail=q?unit+'\nTGJU · '+dateTime.format(new Date(q.at)):unit;tile(cards,name,q?decimalFmt.format(Number(q.p)/(id==='ons'?1:10)):'—',detail,quoteBadge(id),id.startsWith('geram')?'gold-title':'',symbol,assetColors[id]);
+  const q=quotes[id],detail=q?unit+'\n'+dateTime.format(new Date(q.at)):unit;tile(cards,name,q?decimalFmt.format(Number(q.p)/(id==='ons'?1:10)):'—',detail,quoteBadge(id),id.startsWith('geram')?'gold-title':'',symbol,assetColors[id]);
  }
  // One troy ounce is 31.1034768 g. USD/oz × IRR/USD gives IRR/oz.
  // Compare each domestic quote with the theoretical value at its own purity.
@@ -458,30 +459,35 @@ function ideaCard(box,id,f,kind,lines,gain){
 }
 function renderIdeas(){
  const buys=$('buyIdeas'),sales=$('saleIdeas');buys.replaceChildren();sales.replaceChildren();$('ideaStatus').textContent='';
- let drop,sellFee,buyFee;try{drop=ideaRate('ideaDrop');sellFee=ideaRate('ideaSellFee');buyFee=ideaRate('ideaBuyFee');if(!drop)fail('افت فرضی باید بیشتر از صفر باشد.');}catch(e){$('ideaStatus').textContent=e.message;return;}
+ let target=null,badTarget=false,sellFee,buyFee;
+ const rawTarget=clean($('ideaTarget').value);
+ if(rawTarget){try{target=readRials(rawTarget);if(target===0n)throw Error();}catch{target=null;badTarget=true;}}
+ try{sellFee=ideaRate('ideaSellFee');buyFee=ideaRate('ideaBuyFee');}catch(e){$('ideaStatus').textContent=e.message;return;}
  const units=q=>unitsText(q)+' واحد', canBuy=(budget,p)=>budget*rateBase*scale/(p*(rateBase+buyFee));
- let missing=false;
+ let missing=false,invalidForSome=false;
  for(const [f,h] of Object.entries(journal.hold)){
   const current=priceFor(f);if(!current){if(h.total>0n)missing=true;continue;}
   for(const {id,q,p,fee,left} of h.lots.slice(h.head)){
    const costNumerator=(p*q+fee*scale)*left, even=ceilDiv(costNumerator*rateBase,q*left*(rateBase-sellFee));
    const gap=current-even;
    if((gap<0n?-gap:gap)*100n>even)continue;
-   const target=current*(rateBase-drop)/rateBase, proceeds=current*left*(rateBase-sellFee)/(scale*rateBase);
-   const again=target?canBuy(proceeds,target):0n;
-   ideaCard(buys,id,f,'خرید',[units(q)+' با قیمت '+cash(p)+' · مانده: '+units(left),'قیمت فعلی: '+cash(current)+' · سربه‌سر: '+cash(even),'اگر مانده را با قیمت فعلی بفروشی و قیمت به '+cash(target)+' برسد:'],again>left?units(again)+' قابل خرید · '+units(again-left)+' بیشتر':target?'با این افت و کارمزد، واحد اضافه نمی‌شود.':'قیمت هدف معتبر نیست.');
+   if(target===null)continue;
+   if(target>=current){invalidForSome=true;continue;}
+   const proceeds=current*left*(rateBase-sellFee)/(scale*rateBase),again=canBuy(proceeds,target);
+   ideaCard(buys,id,f,'خرید',[units(q)+' با قیمت '+rial(p)+' · مانده: '+units(left),'قیمت فعلی: '+rial(current)+' · سربه‌سر: '+rial(even),'اگر مانده را با قیمت فعلی بفروشی و قیمت به '+rial(target)+' برسد:'],again>left?units(again)+' قابل خرید · '+units(again-left)+' بیشتر':'با این قیمت و کارمزد، واحد اضافه نمی‌شود.');
   }
  }
  for(const {id,f,q,p,left,net} of journal.sales){
   if(!left)continue;const current=priceFor(f);if(!current){missing=true;continue;}if(current>=p)continue;
   const again=canBuy(left,current);if(again<=q)continue;
-  ideaCard(sales,id,f,'فروش',[units(q)+' با قیمت '+cash(p),'خالص فروش: '+cash(net)+(left===net?'':' · ماندهٔ قابل‌استفاده: '+cash(left)),'خرید دوباره با قیمت فعلی: '+cash(current)],units(again)+' قابل خرید · '+units(again-q)+' بیشتر');
+  ideaCard(sales,id,f,'فروش',[units(q)+' با قیمت '+rial(p),'خالص فروش: '+rial(net)+(left===net?'':' · ماندهٔ قابل‌استفاده: '+rial(left)),'خرید دوباره با قیمت فعلی: '+rial(current)],units(again)+' قابل خرید · '+units(again-q)+' بیشتر');
  }
- if(missing)$('ideaStatus').textContent='برای بعضی معاملات نرخ صندوق در دسترس نیست.';
- if(!buys.childElementCount)buys.textContent='خریدِ باقی‌مانده‌ای نزدیک سربه‌سر پیدا نشد.';
+ $('ideaStatus').textContent=[badTarget?'قیمت هدف را به ریال، بدون اعشار و بیشتر از صفر وارد کن.':'',invalidForSome?'قیمت هدف باید از قیمت فعلی صندوق کمتر باشد.':'',missing?'برای بعضی معاملات نرخ صندوق در دسترس نیست.':''].filter(Boolean).join(' ');
+ if(!buys.childElementCount)buys.textContent=target===null?'برای محاسبهٔ این سناریو قیمت هدف را وارد کن.':invalidForSome?'خرید نزدیک سربه‌سر با قیمت هدف پایین‌تر پیدا نشد.':'خریدِ باقی‌مانده‌ای نزدیک سربه‌سر پیدا نشد.';
  if(!sales.childElementCount)sales.textContent='فعلاً با ماندهٔ فروش‌ها امکان خرید واحد بیشتر پیدا نشد.';
 }
-for(const id of ['ideaDrop','ideaSellFee','ideaBuyFee'])$(id).oninput=renderIdeas;
+$('ideaTarget').oninput=()=>{grouped($('ideaTarget'));renderIdeas();};
+for(const id of ['ideaSellFee','ideaBuyFee'])$(id).oninput=renderIdeas;
 function renderValues(){
  if(!journal)return;
  const s=journal,h=s.hold[active],p=priceFor(active),liquid=s.free;
@@ -511,46 +517,57 @@ for(const b of navButtons)b.onclick=()=>showPage(b.dataset.page);
 async function getJSON(url){const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);try{const r=await fetch(url,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:controller.signal});if(!r.ok)throw Error('HTTP '+r.status);return await r.json();}finally{clearTimeout(timer);}}
 const tehranDay=new Intl.DateTimeFormat('en-GB-u-ca-persian-nu-latn',{timeZone:'Asia/Tehran',year:'numeric',month:'2-digit',day:'2-digit'});
 function todayKey(){const parts=Object.fromEntries(tehranDay.formatToParts().map(({type,value})=>[type,value]));return [parts.year,parts.month,parts.day].join('/');}
-const marketExtraKey='ayar-market-extra-v1', coinSymbols=[['sekee','سکه امامی'],['sekeb','بهار آزادی'],['nim','نیم سکه'],['rob','ربع سکه']];
+const marketExtraKey='ayar-market-extra-v1',coinSymbols=[[3,'سکه امامی'],[4,'بهار آزادی'],[5,'نیم سکه'],[6,'ربع سکه'],[7,'سکه گرمی']];
 const flowFmt=new Intl.NumberFormat('fa-IR',{maximumFractionDigits:0});
 let flow=null,coins=null,coinsFromSource=false,extraPending=false;
 const validFlow=x=>x&&/^\d{4}\/\d{2}\/\d{2}$/.test(x.day)&&[x.gold,x.fixed,x.time].every(Number.isSafeInteger)&&x.time>=0&&x.time<=2359&&x.time%100<60;
-const validCoins=x=>x?.source==='tgju'&&Array.isArray(x.rows)&&x.rows.length===coinSymbols.length&&x.rows.some(Boolean)&&x.rows.every((q,i)=>q===null||validQuote(coinSymbols[i][0],q));
+const validCoinAmount=n=>Number.isSafeInteger(n)&&n>0;
+const validCoinRow=q=>q&&[q.buy,q.sell].every(n=>n===null||validCoinAmount(n))&&(q.buy!==null||q.sell!==null)&&(q.buy===null||q.sell===null||q.buy<=q.sell)&&validQuote('coin',{p:'1',at:q.at});
+const validCoins=x=>x?.source==='yaran'&&Array.isArray(x.rows)&&x.rows.length===coinSymbols.length&&x.rows.some(Boolean)&&x.rows.every(q=>q===null||validCoinRow(q));
+const localCoinTime=s=>typeof s==='string'&&/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?$/.test(s)?s.slice(0,19)+'+03:30':null;
 try{const v=JSON.parse(localStorage.getItem(marketExtraKey));if(validFlow(v?.flow))flow=v.flow;if(validCoins(v?.coins))coins=v.coins;}catch{}
 function tgjuQuote(current,id){return {p:String(current?.[id]?.p).replace(/,/g,''),at:String(current?.[id]?.ts).replace(' ','T')+'+03:30'};}
-function sourceLink(name,url){const a=node('a',name);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a;}
 function renderExtra(){
  const flowCards=$('flowCards'),root=$('coinBoard');flowCards.replaceChildren();root.replaceChildren();
  for(const [k,label] of [['gold','صندوق‌های طلا'],['fixed','صندوق‌های درآمد ثابت']]){
   // 10 billion rials is one billion tomans.
   const n=flow?.[k]??null,b=n===null?null:Math.sign(n)*Math.round(Math.abs(n)/1e10);tile(flowCards,label,b===null?'—':flowFmt.format(b||0),'میلیارد تومان','',b>0?'positive':b<0?'negative':'');
  }
- $('flowStatus').replaceChildren(flow?fa(flow.day+' · '+String(flow.time).padStart(4,'0').replace(/(..)(..)$/,'$1:$2'))+' · ':'— · ',sourceLink('TradersArena','https://tradersarena.ir/'));
- function row(name,price,head=false){const el=node('div','','coin-row'+(head?' header':''));el.append(node('strong',name),node(head?'strong':'span',price));root.append(el);}
- row('نوع سکه','قیمت بازار (تومان)',true);
- coinSymbols.forEach(([,name],i)=>{const q=coins?.rows[i];row(name,q?cash(BigInt(q.p)).replace(/ تومان$/,''):'—');});
+ $('flowStatus').textContent=flow?fa(flow.day+' · '+String(flow.time).padStart(4,'0').replace(/(..)(..)$/,'$1:$2')):'';
+ function row(name,buy,sell,head=false){const el=node('div','','coin-row'+(head?' header':'')),tag=head?'strong':'span';el.append(node('strong',name),node(tag,buy),node(tag,sell));root.append(el);}
+ row('نوع سکه','خرید','فروش',true);
+ const amount=n=>n==null?'—':fmt.format(n);
+ coinSymbols.forEach(([,name],i)=>{const q=coins?.rows[i];row(name,amount(q?.buy),amount(q?.sell));});
  const latest=coins?.rows.filter(Boolean).map(q=>q.at).sort().at(-1);
- $('coinStatus').replaceChildren(latest?(coinsFromSource?'آخرین زمان منبع: ':'آخرین نرخ ذخیره‌شده: ')+dateTime.format(new Date(latest))+' · ':'زمان منبع در دسترس نیست · ',sourceLink('TGJU','https://www.tgju.org/coin'));
+ $('coinStatus').textContent=latest?(coinsFromSource?'آخرین به‌روزرسانی: ':'آخرین نرخ ذخیره‌شده: ')+dateTime.format(new Date(latest)):'نرخ خرید و فروش در دسترس نیست.';
 }
-async function refreshExtra(tgju){
+async function refreshExtra(){
  renderExtra();if(extraPending)return;extraPending=true;
  try{
   await Promise.all([
    (async()=>{try{const [m,rows]=await Promise.all([getJSON('https://tradersarena.ir/data/market'),getJSON('https://tradersarena.ir/data/industries-csv')]);const gold=rows.find(r=>r[0]==='gold-funds'),fixed=rows.find(r=>r[0]==='fixed-income-funds');const next={day:m.j,time:m.d,gold:gold?.[15],fixed:fixed?.[15]};if(!validFlow(next)||next.day>todayKey()||(flow&&(next.day<flow.day||(next.day===flow.day&&next.time<flow.time))))throw Error();flow=next;}catch{}renderExtra();})(),
-   (async()=>{coinsFromSource=false;try{const {current}=await tgju;const rows=coinSymbols.map(([id],i)=>{const q=tgjuQuote(current,id),prev=coins?.rows[i]??null;if(!validQuote(id,q)||(prev&&q.at<prev.at))return prev;coinsFromSource=true;return q;});if(rows.some(Boolean))coins={source:'tgju',rows};}catch{}renderExtra();})()
+   (async()=>{coinsFromSource=false;try{
+    const {result}=await getJSON('https://api.sarafiyaran.com/api/price/1');
+    if(!Array.isArray(result))throw Error();
+    const byId=new Map(result.map(q=>[q.itemId,q]));
+    const rows=coinSymbols.map(([id])=>{const q=byId.get(id);if(!q)return null;const next={buy:validCoinAmount(q.price1)?q.price1:null,sell:validCoinAmount(q.price2)?q.price2:null,at:localCoinTime(q.modifiedOn)};return validCoinRow(next)?next:null;});
+    const latest=rows.filter(Boolean).map(q=>q.at).sort().at(-1),previous=coins?.rows.filter(Boolean).map(q=>q.at).sort().at(-1);
+    if(latest&&(!previous||latest>=previous)){coins={source:'yaran',rows};coinsFromSource=true;}
+   }catch{}renderExtra();})()
   ]);
   try{localStorage.setItem(marketExtraKey,JSON.stringify({flow,coins}));}catch{}
  }finally{extraPending=false;}
 }
-function acceptQuote(id,p,at){const q={p:String(p).replace(/,/g,''),at};if(!validQuote(id,q))return false;const prev=quotes[id];if(prev&&q.at<prev.at)return false;quotes[id]=q;refreshed.add(id);return true;}
+function acceptQuote(id,p,at,provider){const q={p:String(p).replace(/,/g,''),at,...(provider?{provider}:{})};if(!validQuote(id,q))return false;const prev=quotes[id];if(prev&&q.at<prev.at)return false;quotes[id]=q;refreshed.add(id);return true;}
 let refreshing=false,lastAttempt=0;
 async function refreshPrices(){
  if(refreshing||document.hidden)return;
- refreshing=true;lastAttempt=Date.now();const tgju=getJSON('https://call2.tgju.org/ajax.json');void refreshExtra(tgju);$('refreshQuotes').disabled=true;$('quoteStatus').textContent='در حال دریافت…';
+ refreshing=true;lastAttempt=Date.now();void refreshExtra();$('refreshQuotes').disabled=true;$('quoteStatus').textContent='در حال دریافت…';
  try{
   const results=await Promise.all([
    ...Object.entries(funds).map(async ([id,f])=>{try{const x=(await getJSON('https://cdn.tsetmc.com/api/ClosingPrice/GetClosingPriceInfo/'+f.id)).closingPriceInfo;const d=String(x.dEven),t=String(x.hEven).padStart(6,'0');return acceptQuote(id,x.pDrCotVal,`${d.slice(0,4)}-${d.slice(4,6)}-${d.slice(6,8)}T${t.slice(0,2)}:${t.slice(2,4)}:${t.slice(4,6)}+03:30`)?[]:[id];}catch{return [id];}}),
-   (async()=>{const ids=Object.keys(market);try{const {current}=await tgju;return ids.filter(id=>{const {p,at}=tgjuQuote(current,id);return !acceptQuote(id,p,at);});}catch{return ids;}})()
+   (async()=>{const ids=['price_dollar_rl','ons'];try{const {current}=await getJSON('https://call2.tgju.org/ajax.json');return ids.filter(id=>{const {p,at}=tgjuQuote(current,id);return !acceptQuote(id,p,at);});}catch{return ids;}})(),
+   (async()=>{try{const data=await getJSON('./gold-quotes.json'),age=Date.now()-Date.parse(data?.fetchedAt),recent=age>=-300000&&age<=2700000;return talaGoldIds.filter(id=>{const q=data?.quotes?.[id];return data?.provider!=='tala'||!q||!acceptQuote(id,q.p,q.at,'tala')||!recent;});}catch{return talaGoldIds;}})()
   ]);
   const failed=results.flat();for(const id of failed)refreshed.delete(id);
   try{localStorage.setItem(priceKey,JSON.stringify(quotes));}catch{}
