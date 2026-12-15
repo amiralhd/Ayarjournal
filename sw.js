@@ -1,4 +1,4 @@
-const CACHE = 'ayar-journal-shell-v10-market-fallback';
+const CACHE = 'ayar-journal-shell-v11';
 const indexURL = new URL('index.html', self.location.href).href;
 const assets = ['index.html', 'manifest.webmanifest?v=10', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', event => {
