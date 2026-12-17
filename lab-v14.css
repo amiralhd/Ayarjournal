@@ -1,0 +1,14 @@
+#calcLab,#labJournal{min-width:0}#labMenu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:.6rem}#calcLab h3{font-size:1rem;margin:.7rem 0}.lab-box{border:1px solid #d4ac6940;border-radius:12px;padding:.65rem;margin:.65rem 0;min-width:0}.lab-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(185px,100%),1fr));gap:.6rem}.lab-grid label{min-width:0}.lab-grid input,.lab-grid select,.lab-grid textarea{width:100%;min-width:0}.lab-actions{display:flex;gap:.45rem;flex-wrap:wrap;margin:.55rem 0}.lab-actions button[aria-pressed=true]{outline:2px solid #c79b52}.lab-note{font-size:.87rem;line-height:1.75}.lab-table{overflow:auto;max-width:100%;margin:.65rem 0}.lab-table table{width:100%;border-collapse:collapse;font-size:.88rem}.lab-table th,.lab-table td{border-bottom:1px solid #d4ac6950;text-align:start;padding:.42rem .54rem;white-space:normal;min-width:5.8rem}.lab-svg{display:block;max-width:100%;width:620px;height:auto;color:inherit}.lab-pie{width:8rem;aspect-ratio:1;border-radius:50%;margin:.6rem}.lab-print-only{display:none}
+@page{size:A4 landscape;margin:11mm}
+@media print{
+ body.lab-print{min-height:0!important;background:#fff!important}
+ body.lab-print>*:not(#labPrintSheet){display:none!important}
+ body.lab-print #labPrintSheet{display:block!important;color:#000;background:#fff;font-size:9pt}
+ #labPrintSheet h1{font-size:16pt;margin:0 0 5mm}
+ #labPrintSheet h2{font-size:11pt;margin:3mm 0 1mm;break-after:avoid}
+ #labPrintSheet p{margin:1mm 0;break-inside:avoid}
+ #labPrintSheet .lab-table{overflow:visible;margin:1mm 0 3mm}
+ #labPrintSheet td,#labPrintSheet th{min-width:0;overflow-wrap:anywhere;font-size:8.5pt;padding:1mm 1.3mm;border-bottom:1px solid #c7c7c7}
+ #labPrintSheet tr{break-inside:avoid}
+ #labPrintSheet table{table-layout:fixed}
+}

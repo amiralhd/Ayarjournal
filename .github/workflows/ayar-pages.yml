@@ -29,14 +29,19 @@ jobs:
       - name: Prepare site files
         run: |
           mkdir -p _site
-          cp index.html sw.js manifest.webmanifest icon-*.png gold-quotes.json _site/
+          cp index.html sw.js manifest.webmanifest icon-*.png gold-quotes.json fund-quotes.json lab-v14.css lab-v14.js xlsx-v14.js _site/
       - name: Refresh gold quotes
         continue-on-error: true
         run: python3 scripts/update_gold.py _site/gold-quotes.json
+      - name: Refresh fund analytics
+        continue-on-error: true
+        run: python3 scripts/update_funds.py _site/fund-quotes.json
       - name: Refresh market fallback
+        continue-on-error: true
         run: python3 scripts/update_market.py _site/market-quotes.json
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
-      - uses: actions/deploy-pages@v4
+      - name: Deploy to GitHub Pages
+        uses: actions/deploy-pages@v4
         id: deploy
