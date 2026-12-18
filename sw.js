@@ -1,4 +1,4 @@
-const CACHE = 'ayar-journal-shell-v17';
+const CACHE = 'ayar-journal-shell-v18';
 const indexURL = new URL('index.html', self.location.href).href;
 const assets = ['index.html', 'manifest.webmanifest?v=10', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'fund-quotes.json'];
 self.addEventListener('install', event => {
