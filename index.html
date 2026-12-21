@@ -420,7 +420,8 @@ body{background:radial-gradient(ellipse at 83% -8%,#323232 0,transparent 400px),
 <label id="amountRow">مبلغ (ریال)<input autocomplete="off" id="amount" inputmode="numeric"/></label>
 <label id="qtyRow">تعداد واحد<input autocomplete="off" id="qty" inputmode="numeric"/></label>
 <label id="priceRow"><span id="tradePriceLabel">قیمت هر واحد (ریال)</span><input autocomplete="off" id="price" inputmode="numeric"/></label>
-<label id="tradeTotalRow" hidden>مبلغ کل پرداختی (ریال)<input autocomplete="off" id="tradeTotal" inputmode="numeric" aria-describedby="tradeTotalHint"/><small id="tradeTotalHint">مبلغ نهایی کارگزاری را با کارمزد وارد کن.</small></label>
+<label id="tradeTotalRow" hidden>مبلغ کل پرداختی (ریال)<input autocomplete="off" id="tradeTotal" inputmode="numeric" aria-describedby="tradeTotalHint"/><small id="tradeTotalHint"></small></label>
+<label id="purchaseFeeRow" hidden>کارمزد طبق گزارش کارگزاری (ریال، اختیاری)<input autocomplete="off" id="purchaseFee" inputmode="numeric" placeholder="اگر مشخص نیست، خالی بگذار"/></label>
 <div id="feeRow"><label>روش ثبت کارمزد<select id="feeMode"><option value="manual">مبلغ کارمزد</option><option value="rate">محاسبه از نرخ (%)</option><option value="net">محاسبه از مبلغ خالص کارگزاری</option></select></label><label id="feeManual">کارمزد کل (ریال)<input autocomplete="off" id="fee" inputmode="numeric" placeholder="خالی = صفر"/></label><label id="feeRateRow" hidden>نرخ کل همین معامله (%)<input id="feeRate" inputmode="decimal" maxlength="10" placeholder="طبق تعرفهٔ کارگزاری"/></label><label id="feeNetRow" hidden>مبلغ خالص کارگزاری (ریال)<input id="feeNet" inputmode="numeric" autocomplete="off"/></label><small id="feeHint" role="status"></small></div>
 <label>یادداشت (اختیاری)<input id="note" maxlength="240"/></label>
 </div><section class="dash-panel" id="labJournal"></section><output id="preview"></output><div class="bar"><button class="primary" id="save"><svg class="ui-icon local-glyph" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 12h7m-3.5-3.5v7"/></svg><span id="saveLabel">ثبت رویداد</span></button><button hidden="" id="cancel" type="button">انصراف از ویرایش</button></div></form>
@@ -498,8 +499,9 @@ function num(v,money=true){const s=clean(v);if(!(money?/^\d+(\.\d)?$/:/^\d+$/).t
 function readRials(v){const s=clean(v);if(!/^\d+$/.test(s))fail('مبلغ، قیمت و کارمزد را به ریال و بدون اعشار وارد کن.');return num(s,false);}
 function grouped(el){
  const old=el.value, pos=el.selectionStart;const left=(old.slice(0,pos).match(/[^,٬]/g)||[]).length;
- const raw=old.replace(/[,٬]/g,'');const next=raw.replace(/^[۰-۹٠-٩0-9]+/,v=>v.replace(/([۰-۹٠-٩0-9])(?=(?:[۰-۹٠-٩0-9]{3})+$)/g,'$1,'));
- if(next===old)return;el.value=next;let i=0,n=0;while(i<next.length&&n<left){if(next[i]!==',')n++;i++;}el.setSelectionRange(i,i);
+ const raw=old.replace(/[,٬]/g,'');const separator=/[۰-۹٠-٩]/.test(raw)?'٬':',';
+ const next=raw.replace(/^[۰-۹٠-٩0-9]+/,v=>v.replace(/([۰-۹٠-٩0-9])(?=(?:[۰-۹٠-٩0-9]{3})+$)/g,'$1'+separator));
+ if(next===old)return;el.value=next;let i=0,n=0;while(i<next.length&&n<left){if(next[i]!==separator)n++;i++;}el.setSelectionRange(i,i);
 }
 const scale=1000000n;
 const unitsText=q=>{const n=q<0n?-q:q, tail=n%scale;return (q<0n?'−':'')+fmt.format(n/scale)+(tail?'٫'+String(tail).padStart(6,'0').replace(/0+$/,'').replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[Number(d)]):'');};
@@ -596,9 +598,9 @@ function fields(){
  const k=$('kind').value,trade=monetary.includes(k),purchase=k==='buy'||k==='rebuy';
  formState=editing===null?(journal??simulate(records)):simulate(records.slice(0,editing));
  $('entryContext').textContent=trade?'ثبت معاملهٔ انجام‌شده · '+funds[active].name:'ثبت گردش نقدی حساب مشترک';
- for(const [id,show] of Object.entries({sourceRow:k==='rebuy',amountRow:!trade,qtyRow:trade,tradeTotalRow:purchase,priceRow:trade,feeRow:k==='sell'}))$(id).hidden=!show;
+ for(const [id,show] of Object.entries({sourceRow:k==='rebuy',amountRow:!trade,qtyRow:trade,tradeTotalRow:purchase,purchaseFeeRow:purchase,priceRow:trade,feeRow:k==='sell'}))$(id).hidden=!show;
  $('tradePriceLabel').textContent=k==='sell'?'قیمت فروش هر واحد (ریال)':'قیمت خرید هر واحد (ریال)';
- $('tradeTotalHint').textContent=records[editing]?.entryByTotal?'قیمت این خرید قدیمی از مبلغ کل برآورد شده؛ در صورت نیاز قیمت واقعی را وارد کن.':'مبلغ نهایی کارگزاری را با کارمزد وارد کن.';
+ $('tradeTotalHint').textContent=records[editing]?.entryByTotal?'قیمت این خرید قدیمی از مبلغ کل برآورد شده؛ در صورت نیاز قیمت واقعی را وارد کن.':'مبلغ واقعی پرداخت‌شده را از گزارش کارگزاری وارد کن؛ همین مبلغ از موجودی کم می‌شود.';
  $('qty').inputMode=editing!==null&&records[editing].qty?.includes('.')?'decimal':'numeric';
  feeFields();updateFunding();
 }
@@ -632,13 +634,15 @@ $('moreSales').onclick=()=>{saleLimit+=10;updateFunding();$('saleSource').focus(
  const p=entryRials($('price').value,'قیمت هر واحد'),gross=tradeGross(q,p);
  const t={fund:f,qty:qtyString(q),price:str(p)};
  if(k==='buy'||k==='rebuy'){
-  const net=entryRials($('tradeTotal').value,'مبلغ کل پرداختی');
-  // v19 total-only purchases stored a rounded unit estimate and an exact cash value.
-  if(old?.entryByTotal&&old.settled!==undefined&&formKind(old)===k&&fundOf(old)===f&&storedQty(old)===q&&BigInt(old.price)===p&&BigInt(old.settled)===net){
-   return {...t,fee:old.fee,settled:old.settled,entryByTotal:true};
+  const settled=str(entryRials($('tradeTotal').value,'مبلغ کل پرداختی'));
+  const rawFee=$('purchaseFee').value.trim(),fee=rawFee?str(entryRials(rawFee,'کارمزد',false)):'0';
+  // Preserve old entries when only the note or date changes; never infer a new fee.
+  const sameTrade=old&&formKind(old)===k&&fundOf(old)===f&&storedQty(old)===q&&BigInt(old.price)===p;
+  if(sameTrade&&str(transactionNet({...old,kind:k},gross,BigInt(old.fee)))===settled){
+   if(old.entryByTotal&&!rawFee)return {...t,fee:old.fee,settled,entryByTotal:true};
+   if(!old.entryByTotal&&old.fee===fee&&!!old.feeUnknown===!rawFee)return {...t,fee,...(old.settled!==undefined?{settled}:{}),...(old.feeUnknown?{feeUnknown:true}:{})};
   }
-  if(net<gross)fail('مبلغ کل پرداختی نمی‌تواند کمتر از تعداد واحد × قیمت هر واحد باشد.');
-  return {...t,fee:str(net-gross)};
+  return {...t,fee,settled,...(!rawFee?{feeUnknown:true}:{})};
  }
  t.fee=str(resolvedFee(k,gross));
  if(old?.settled!==undefined&&!old.entryByTotal&&formKind(old)===k&&fundOf(old)===f&&storedQty(old)===q&&BigInt(old.price)===p&&old.fee===t.fee)t.settled=old.settled;
@@ -649,7 +653,11 @@ function preview(){
  const k=$('kind').value,purchase=k==='buy'||k==='rebuy';let text='';
  if(monetary.includes(k)&&$('qty').value&&$('price').value&&(!purchase||$('tradeTotal').value))try{
   const t=formTrade(active,k),gross=tradeGross(qtyRead(t.qty),BigInt(t.price)),net=transactionNet({...t,kind:k},gross,BigInt(t.fee));
-  text=t.entryByTotal?'مبلغ پرداختیِ قبلی: '+rial(net):'مبلغ ناخالص: '+rial(gross)+' | کارمزد: '+rial(BigInt(t.fee))+' | خالص '+(k==='sell'?'دریافتی: ':'پرداختی: ')+rial(net);
+  if(purchase){
+   const unknown=t.feeUnknown||t.entryByTotal,fee=BigInt(t.fee);
+   text='ارزش خرید (تعداد × قیمت): '+rial(gross)+' | مبلغ پرداختی: '+rial(net)+' | کارمزد: '+(unknown?'ثبت نشده':rial(fee));
+   if(net!==gross+(unknown?0n:fee))text+=unknown?' · اختلاف با ارزش خرید لزوماً کارمزد نیست.':' · مبلغ پرداختی با جمع ارزش خرید و کارمزد برابر نیست؛ ارقام را با گزارش کارگزاری تطبیق بده.';
+  }else text='مبلغ ناخالص: '+rial(gross)+' | کارمزد: '+rial(BigInt(t.fee))+' | خالص دریافتی: '+rial(net);
   if(k==='rebuy'&&net>(formState.saleById.get($('saleSource').value)?.left??0n))text+=' · مازاد بر وجه فروش از نقد مشترک محاسبه می‌شود.';
  }catch(e){text=e.message;}
  $('preview').textContent=text;
@@ -660,9 +668,12 @@ function reset(){editing=null;resetEntry();$('kind').value=records.length?'buy':
 function startRebuy(sale,focusPrice=true){showPage('orders');reset();selectFund(sale.f);$('kind').value='rebuy';preselectSale(sale.id);fields();message();if(focusPrice){$('entry').scrollIntoView?.({block:'center'});$('qty').focus({preventScroll:true});}}
 function editRow(i){
  showPage('orders');const t=records[i],k=formKind(t);if(monetary.includes(k))selectFund(fundOf(t));editing=i;resetEntry();$('kind').value=k;loadEntryDate(t.date);$('note').value=t.note;if(k==='rebuy')preselectSale(t.source);
- if(k==='buy'||k==='rebuy')$('tradeTotal').value=str(transactionNet({...t,kind:k},tradeGross(storedQty(t),BigInt(t.price)),BigInt(t.fee)));
+ if(k==='buy'||k==='rebuy'){
+  $('tradeTotal').value=str(transactionNet({...t,kind:k},tradeGross(storedQty(t),BigInt(t.price)),BigInt(t.fee)));
+  if(!t.entryByTotal&&!t.feeUnknown)$('purchaseFee').value=t.fee;
+ }
  for(const id of ['amount','price','fee'])if(t[id])$(id).value=t[id];if(t.qty)$('qty').value=t.qty;
- for(const id of ['amount','qty','price','fee','tradeTotal'])grouped($(id));fields();$('saveLabel').textContent='ذخیرهٔ ویرایش';$('cancel').hidden=false;message('در حال ویرایش رویداد '+fmt.format(i+1));$('entry').scrollIntoView?.({block:'center'});
+ for(const id of journalNumbers)grouped($(id));fields();$('saveLabel').textContent='ذخیرهٔ ویرایش';$('cancel').hidden=false;message('در حال ویرایش رویداد '+fmt.format(i+1));$('entry').scrollIntoView?.({block:'center'});
 }
 function render(){
  pending?.remove();pending=null;
@@ -743,6 +754,19 @@ try{const names=JSON.parse(localStorage.getItem(profilesKey));if(Array.isArray(n
 function loadProfile(){records=[];marks={};external=[];labState=readLabState();storageBlocked=false;try{let saved;for(const name of profile?[profileKey()]:storageKeys){saved=localStorage.getItem(name);if(saved!==null)break;}if(saved!==null){const b=readBackup(JSON.parse(saved));records=b.records;marks=b.marks;external=b.external;labState=b.labState;}}catch(e){storageBlocked=true;message('ذخیرهٔ محلی خوانده نشد. اگر پشتیبان داری، آن را بازیابی کن.');}}
 loadProfile();
 $('kind').onchange=fields;$('feeMode').onchange=()=>{feeFields();preview();};$('date').addEventListener('input',updateDateHint);$('date').addEventListener('change',updateDateHint);$('date').addEventListener('focus',()=>$('date').max=tehranDate());$('clearDate').onclick=clearEntryDate;$('entry').oninput=preview;$('cancel').onclick=()=>{reset();message();};
+const journalNumbers=['amount','qty','price','fee','tradeTotal','purchaseFee','feeNet'];
+for(const id of journalNumbers){
+ const input=$(id);
+ const format=e=>{
+  if(e.isComposing||(/[,٬]/.test(input.value)&&/^(insertFromPaste|insertFromDrop|insertReplacementText)$/.test(e.inputType||'')&&!entryDigits(input.value,id==='qty')))return;
+  grouped(input);preview();
+ };
+ input.addEventListener('input',format);input.addEventListener('compositionend',format);
+ input.addEventListener('beforeinput',e=>{
+  if(e.inputType!=='deleteContentForward'||input.selectionStart!==input.selectionEnd)return;
+  const i=input.selectionStart;if(/[,٬]/.test(input.value.charAt(i)))input.setSelectionRange(i+1,i+1);
+ });
+}
 $('mark').addEventListener('input',e=>{if(!e.isComposing)grouped(e.target);});
 $('clearAll').onclick=()=>verify($('clearAll'),'تمام رویدادها، دارایی‌ها، قیمت‌های دستی و گزارش‌های این پرتفوی پاک و روش محاسبه بازنشانی شود؟ بدون پشتیبان قابل بازگشت نیست.',()=>{try{localStorage.setItem(profileKey(),JSON.stringify({version,records:[],marks:{}}));if(!profile)for(const name of storageKeys.slice(1))localStorage.removeItem(name);storageBlocked=false;records=[];marks={};external=[];labState=readLabState();$('transfer').value='';syncMark();$('transferStatus').textContent='';reset();render();$('clearStatus').textContent='داده‌های این پرتفوی پاک شدند.';}catch(e){$('clearStatus').textContent='پاک کردن داده‌ها انجام نشد: '+e.message;}},'تأیید پاک کردن همه');
 $('entry').onsubmit=e=>{e.preventDefault();try{
@@ -1189,7 +1213,13 @@ function prevMargin(C,q,fee,fixed,gain){return (t(C)*(1+gain)+fixed)/(Number(q)/
 function changeBasis(mode){const old=labState;labState={...old,basis:mode};try{persist(records,marks);}catch(err){labState=old;throw err;}renderValues();}
 function addLotUI(p,start=['','','']){const d=grid(p),q=field(d,'تعداد خرید',start[0]),px=field(d,'قیمت واحد (تومان)',start[1]),fee=field(d,'کارمزد کل (تومان)',start[2]);d.append(btn('حذف ردیف',()=>{d.remove();auto();}));return {d,q,px,fee};}
 function getLot(x){const q=qty(x.q),p=money(x.px,true);return [q,tradeGross(q,p),money(x.fee),p];}
-panels.avg=p=>{const rows=[],host=box(p,'پله‌های خرید');const add=v=>rows.push(addLotUI(host,v));add();buttons(p,btn('افزودن پله',()=>add()),btn('بارگذاری خریدهای نمونه',()=>{for(const x of rows)x.d.remove();for(const x of [[1000,100000,0],[2000,105000,0],[1500,95000,0]])add(x);auto();}));usePosition(p,a=>{for(const x of rows)x.d.remove();for(const tr of records.filter(tr=>fundOf(tr)===a.id&&['buy','rebuy'].includes(tr.kind))){const p=checked(tr.price),q=storedQty(tr),g=tradeGross(q,p);add([qtyString(q),t(p),t(transactionNet(tr,g,checked(tr.fee,false))-g)]);}note(p,'این گزینه ردیف‌های خرید را می‌آورد؛ فروش‌ها از میانگین خریدهای تاریخی کسر نمی‌شوند. اختلاف تسویه و ناخالص به‌عنوان هزینه وارد می‌شود.');});return ()=>{const ls=rows.filter(x=>x.d.isConnected).map(getLot);if(!ls.length)fail('حداقل یک پله وارد کن.');const sum=k=>ls.reduce((s,v)=>s+v[k],0n), q=sum(0),g=sum(1),c=sum(2),avg=Number(g)*1e5/Number(q);return report([['تعداد',unitsText(q)],['ناخالص خرید',cash(g)],['کارمزد ثبت‌شده',cash(c)],['میانگین بدون کارمزد',m(avg)],['میانگین با کارمزد',m(Number(g+c)*1e5/Number(q))],['تغییر نسبت به قیمت اولین پله',pct(avg/t(ls[0][3])-1)]],[],['میانگین = مجموع مبالغ ÷ مجموع تعداد؛ مبلغ هر پله به ریال گرد می‌شود. کارمزد صفر را فقط در صورت اطمینان وارد کن.']);};};
+panels.avg=p=>{
+ const rows=[],host=box(p,'پله‌های خرید');
+ const add=(v,settled='')=>{const row=addLotUI(host,v);row.paid=field(row.d,'مبلغ پرداختی طبق گزارش (تومان، اختیاری)',settled);rows.push(row);};
+ add();buttons(p,btn('افزودن پله',()=>add()),btn('بارگذاری خریدهای نمونه',()=>{for(const x of rows)x.d.remove();for(const x of [[1000,100000,0],[2000,105000,0],[1500,95000,0]])add(x);auto();}));
+ usePosition(p,a=>{for(const x of rows)x.d.remove();for(const tr of records.filter(tr=>fundOf(tr)===a.id&&['buy','rebuy'].includes(tr.kind))){const p=checked(tr.price),q=storedQty(tr),g=tradeGross(q,p);add([qtyString(q),t(p),tr.feeUnknown||tr.entryByTotal?'':t(checked(tr.fee,false))],t(transactionNet(tr,g,checked(tr.fee,false))));}note(p,'این گزینه خریدهای تاریخی را می‌آورد و فروش‌ها را کسر نمی‌کند. مبلغ پرداختی جدا از کارمزد ثبت‌شده است.');});
+ return ()=>{const ls=rows.filter(x=>x.d.isConnected).map(x=>{const q=qty(x.q),p=money(x.px,true),g=tradeGross(q,p),fee=x.fee.value.trim()?money(x.fee):null,paid=x.paid.value.trim()?money(x.paid,true):null;if(paid===null&&fee===null)fail('برای هر پله مبلغ پرداختی یا کارمزد را وارد کن.');return [q,g,fee,p,paid??g+fee];});if(!ls.length)fail('حداقل یک پله وارد کن.');const sum=k=>ls.reduce((s,v)=>s+v[k],0n),q=sum(0),g=sum(1),avg=Number(g)*1e5/Number(q);return report([['تعداد',unitsText(q)],['ناخالص خرید',cash(g)],['کارمزد ثبت‌شده',ls.some(x=>x[2]===null)?'برای همهٔ پله‌ها ثبت نشده':cash(sum(2))],['میانگین قیمت ناخالص',m(avg)],['میانگین بهای تمام‌شده',m(Number(sum(4))*1e5/Number(q))],['تغییر نسبت به قیمت اولین پله',pct(avg/t(ls[0][3])-1)]],[],['بهای هر پله از مبلغ پرداختی ثبت‌شده می‌آید؛ اگر آن را وارد نکرده باشی، از جمع ارزش خرید و کارمزد استفاده می‌شود.']);};
+};
 panels.be=p=>{const x=posFields(p), goal=field(x.g,'سود خالص دلخواه (%)','7'), test=field(x.g,'قیمت فروش برای آزمون (تومان)');let pick=null;const sel=usePosition(p,a=>{pick=a.id;x.q.value=qtyString(a.q);x.q.disabled=x.p.disabled=x.buy.disabled=true;x.p.value='';x.buy.value='';});buttons(p,btn('ورودی دستی',()=>{pick=null;x.q.disabled=x.p.disabled=x.buy.disabled=false;auto();}));return ()=>{const a=pick&&fundRows().rows.find(a=>a.id===pick);if(pick&&(!a||a.invalid||a.q<=0n))fail('موقعیت معتبر نیست.');const {q,C}=a?{q:a.q,C:a.basis}:baseInput(x), fee=rate(x.sell), fixed=t(money(x.fixed)), user=rate(goal,-99.999999,10000), prev=z=>prevMargin(C,q,fee,fixed,z), at=val(test,0,9e14,true), count=Number(q)/1e6, netAt=v=>v*count*(1-fee)-fixed-t(C), p0=prev(0);return report([['مبنای بهای تمام‌شده',a?glyph(pick)+' · '+basisName():'دستی'],['قیمت نظری سر‌به‌سر هر واحد',m(p0)],['حداقل قیمت سر‌به‌سر رو به بالا (دقت ۱ ریال)',m(Math.ceil(p0*10)/10)],['ناخالص فروش در سر‌به‌سر نظری',m(p0*count)],['خالص سر‌به‌سر',cash(C)],['سود/زیان در قیمت آزمون',m(at===null?null:netAt(at))]],[['قیمت‌های هدف',['بازده خالص','قیمت هر واحد'],[.02,.05,.1,user].map(z=>[pct(z),m(prev(z))])],['حساسیت قیمت',['قیمت فروش','سود یا زیان خالص'],[.8,.9,1,1.1,1.2].map(k=>[m(k*p0),m(netAt(k*p0))])]],['قیمت هدف = (بهای تمام‌شده × (۱ + سود هدف) + هزینهٔ ثابت) ÷ [تعداد × (۱ − نرخ فروش)]. حداقل قیمت نظری است و محدودیت گام سفارش و شیوهٔ گرد کردن کارگزاری ممکن است متفاوت باشد.'],null,[v=>line(v,'سود و زیان خالص در پنج قیمت پیرامون سر‌به‌سر',[[.8,.9,1,1.1,1.2].map(k=>netAt(k*p0))])]);};};
 panels.sell=p=>{const g=grid(p), q=field(g,'تعداد فروش فرضی'),price=field(g,'قیمت فروش هر واحد (تومان)'),fee=field(g,'کل کارمزد و هزینهٔ فروش (تومان)'),mark=field(g,'قیمت روز برای موقعیت مانده (تومان)'), mode=field(g,'روش سراسری این پرتفوی',labState.basis,[['weighted','میانگین موزون'],['fifo','FIFO']]);mode.onchange=()=>{if(!confirm('روش بهای تمام‌شده برای گزارش پرتفوی و فروش بخشی عوض شود؟')){mode.value=labState.basis;return;}operate(()=>changeBasis(mode.value));mode.value=labState.basis;};let pick=null;const d=box(p,'مراحل خرید باقی‌مانده (حالت دستی، قدیمی‌تر در بالا)'), lot=[addLotUI(d)];buttons(d,btn('افزودن خرید',()=>lot.push(addLotUI(d))));usePosition(p,a=>{pick=a.id;d.hidden=true;mark.value=a.q?source(a.id).p??'':'';});buttons(p,btn('ورودی دستی',()=>{pick=null;d.hidden=false;auto();}));return ()=>{let a;if(pick){const b=fundRows().rows.find(r=>r.id===pick);if(!b||b.invalid)fail('سابقهٔ موقعیت معتبر نیست.');a={...b,lots:b.lots.map(l=>({...l}))};}else{a={q:0n,basis:0n,lots:[],head:0};for(const x of lot.filter(x=>x.d.isConnected)){const [q,g,c]=getLot(x);basisAdd(a,q,g+c);}}const sold=qty(q),gross=tradeGross(sold,money(price,true)),cost=money(fee),net=gross-cost;if(net<0n)fail('هزینه بیشتر از مبلغ فروش است.');const soldCost=basisSell(a,sold),mkt=val(mark,0,9e14,true);return report([['روش و مبنا',basisName()+' · '+(pick?glyph(pick):'دستی')],['ناخالص فروش',cash(gross)],['کارمزد فروش',cash(cost)],['خالص فروش',cash(net)],['بهای واحدهای فروخته‌شده',cash(soldCost)],['سود تحقق‌یافتهٔ فرضی',cash(net-soldCost)],['تعداد باقی‌مانده',unitsText(a.q)],['بهای باقی‌مانده',cash(a.basis)],['سود شناور',!a.q?cash(0n):mkt===null?'ناموجود':m(Number(a.q)/1e6*mkt-t(a.basis))]],[],['سود فروش = خالص فروش − بهای واحدهای فروخته‌شده. FIFO به ترتیب ثبت استفاده می‌کند؛ دارایی‌های خارج ژورنال پس از خریدهای ثبت‌شده در نظر گرفته می‌شوند. سود شناور پیش از هزینهٔ فروش مانده است.']);};};
 function decimalRatio(i){const raw=clean(i.value),[a,b='']=raw.split('.');return [BigInt(a+b),100n*10n**BigInt(b.length)];}

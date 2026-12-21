@@ -1,4 +1,4 @@
-const CACHE = 'ayar-journal-shell-v20';
+const CACHE = 'ayar-journal-shell-v21';
 const indexURL = new URL('index.html', self.location.href).href;
 const assets = ['manifest.webmanifest?v=10', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'fund-quotes.json'];
 async function hasAppShell(response) {
