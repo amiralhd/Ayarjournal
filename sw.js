@@ -1,8 +1,18 @@
-const CACHE = 'ayar-journal-shell-v19';
+const CACHE = 'ayar-journal-shell-v20';
 const indexURL = new URL('index.html', self.location.href).href;
-const assets = ['index.html', 'manifest.webmanifest?v=10', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'fund-quotes.json'];
+const assets = ['manifest.webmanifest?v=10', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'fund-quotes.json'];
+async function hasAppShell(response) {
+  return response.ok && (await response.clone().text()).includes('id="entry"');
+}
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(assets.map(asset => new Request(new URL(asset, self.location.href), {cache: 'reload'})))).then(() => self.skipWaiting()));
+  event.waitUntil((async () => {
+    const shell = await fetch(indexURL, {cache: 'reload'});
+    if (!await hasAppShell(shell)) throw new Error('Invalid app shell');
+    const cache = await caches.open(CACHE);
+    await cache.addAll(assets.map(asset => new Request(new URL(asset, self.location.href), {cache: 'reload'})));
+    await cache.put(indexURL, shell);
+    await self.skipWaiting();
+  })());
 });
 self.addEventListener('activate', event => {
   event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key.startsWith('ayar-journal-shell-') && key !== CACHE).map(key => caches.delete(key)))).then(() => self.clients.claim()));
@@ -29,6 +39,7 @@ self.addEventListener('fetch', event => {
     event.respondWith(fetch(event.request, {cache: 'no-store'}).then(async response => {
       if (response.status >= 500) throw new Error('Server temporarily unavailable');
       if (response.ok && (url.pathname === new URL(indexURL).pathname || url.pathname === new URL('./', indexURL).pathname)) {
+        if (!await hasAppShell(response)) throw new Error('Invalid app shell');
         try { await (await caches.open(CACHE)).put(indexURL, response.clone()); } catch {}
       }
       return response;
